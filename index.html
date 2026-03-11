@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Samvel Piano – Catalogue Karaoké</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070f;--s1:#0f0f1b;--s2:#171726;--s3:#1e1e2e;
+  --gold:#c9a84c;--gl:#e8c97a;--gd:rgba(201,168,76,0.12);--gb:rgba(201,168,76,0.22);
+  --text:#eee8d8;--mid:#9a8878;--dim:#52483e;
+  --red:#e05252;--green:#4ecb71;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#07070f!important;color-scheme:dark;overflow-x:hidden}
+body{font-family:"DM Sans",sans-serif;background:#07070f!important;color:var(--text);min-height:100vh;overflow-x:hidden;width:100%;max-width:100vw}
+
+/* ─── HERO ─── */
+.hero{background:linear-gradient(160deg,#0c0c20,#100e1c);border-bottom:1px solid rgba(201,168,76,0.15);padding:18px 16px 16px;position:relative;overflow:hidden}
+.hero::after{content:"🎹";font-size:8rem;position:absolute;right:-14px;top:-8px;opacity:0.05;pointer-events:none;line-height:1}
+.hero-logo{font-family:"Playfair Display",serif;font-size:1.45rem;color:var(--gold);margin-bottom:14px}
+.hero-logo em{font-style:italic;color:var(--gl)}
+.steps{display:flex;flex-direction:column;gap:9px}
+.step{display:flex;align-items:flex-start;gap:10px}
+.snum{width:26px;height:26px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem;margin-top:1px}
+.snum.n1{background:var(--gold);color:#07070f}
+.snum.n2{background:#7c4fd0;color:#fff}
+.snum.n3{background:var(--green);color:#07070f}
+.stxt{font-size:0.83rem;line-height:1.5;color:var(--text)}
+.stxt b{color:var(--gl);font-weight:600}
+.stxt small{color:var(--mid);font-size:0.75rem;display:block;margin-top:1px}
+
+/* ─── HEADER ─── */
+.hdr{position:sticky;top:0;z-index:60;background:rgba(7,7,15,0.98);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,0.05);width:100%;max-width:100vw;overflow:hidden}
+.hdr-top{display:flex;align-items:center;gap:10px;padding:10px 14px;width:100%;max-width:100%}
+.srch{flex:1;position:relative}
+.srch svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none}
+.srch input{width:100%;background:var(--s2);border:1px solid rgba(255,255,255,0.07);border-radius:50px;color:var(--text);font-family:"DM Sans",sans-serif;font-size:16px;padding:8px 32px 8px 34px;outline:none;transition:border-color .18s}
+.srch input:focus{border-color:var(--gb)}
+.srch input::placeholder{color:var(--dim)}
+.srch .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:var(--s3);border:none;color:var(--text);cursor:pointer;font-size:1rem;display:none;line-height:1;width:28px;height:28px;border-radius:50%;display:none;align-items:center;justify-content:center;}
+.srch input:not(:placeholder-shown)~.clr{display:flex}
+.pill{background:var(--gd);border:1px solid var(--gb);color:var(--gold);border-radius:50px;padding:4px 11px;font-size:0.71rem;white-space:nowrap;flex-shrink:0}
+
+.col-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:10px 12px 11px;border-bottom:1px solid rgba(255,255,255,0.05);background:#07070f;overflow:hidden;transition:max-height .3s ease, opacity .3s ease, padding .3s ease;max-height:600px;}
+.col-tab{
+  display:flex;flex-direction:row;align-items:center;
+  gap:8px;padding:9px 12px;border-radius:12px;
+  border:1px solid rgba(255,255,255,0.08);background:var(--s1);
+  color:var(--mid);font-family:"DM Sans",sans-serif;
+  cursor:pointer;transition:all .15s;text-align:left;
+}
+.col-tab:hover{border-color:rgba(255,255,255,0.18);color:var(--text);background:var(--s2)}
+.col-tab.on{color:#07070f;font-weight:600;border-color:transparent}
+.col-tab-emoji{font-size:1.1rem;line-height:1;flex-shrink:0}
+.col-tab-label{font-size:0.75rem;line-height:1.2;flex:1}
+
+/* ─── VIEWS ─── */
+.view{display:none;background:#07070f}.view.show{display:block}
+
+.lhdr{display:flex;align-items:center;gap:10px;padding:12px 14px 6px;background:#07070f}
+.lback{background:none;border:none;color:var(--mid);font-size:1.1rem;cursor:pointer;padding:4px 6px;transition:color .15s;border-radius:8px}
+.lback:hover{color:var(--gold);background:var(--gd)}
+.lhdr-title{font-family:"Playfair Display",serif;font-size:1rem;flex:1;color:var(--text)}
+.lhdr-cnt{font-size:0.7rem;color:var(--dim);margin-top:1px}
+
+/* ════════════════════════════════════
+   ACCORDÉON 2 NIVEAUX : Lettre > Artiste > Titres
+   ════════════════════════════════════ */
+.accordion{padding:0 0 110px;background:#07070f}
+
+/* Niveau 1 — Lettre */
+.lvl1{border-bottom:1px solid rgba(255,255,255,0.05)}
+
+.lvl1-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;height:50px;
+  background:rgba(201,168,76,0.04);user-select:none;
+}
+.lvl1-hdr:active{background:rgba(201,168,76,0.05)}
+.lvl1-hdr.open{background:rgba(201,168,76,0.04)}
+.lvl1-letter{
+  font-family:"Playfair Display",serif;
+  font-size:1.3rem;font-weight:700;color:var(--gold);
+  width:32px;
+}
+.lvl1-info{display:none}
+.lvl1-preview{display:none}
+.lvl1-artcount{display:none}
+.lvl1-arrow{display:none}
+.lvl1-hdr.open .lvl1-arrow{transform:rotate(180deg);color:var(--gold)}
+
+.lvl1-body{display:block;background:#07070f}
+.lvl1-body.open{display:block}
+
+/* Niveau 2 — Artiste */
+.lvl2{border-top:1px solid rgba(255,255,255,0.04)}
+
+.lvl2-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px 0 44px;height:44px;
+  background:rgba(201,168,76,0.06);user-select:none;
+}
+.lvl2-hdr:hover{background:rgba(255,255,255,0.025)}
+.lvl2-hdr.open{background:rgba(201,168,76,0.06)}
+.lvl2-name{
+  font-size:0.88rem;font-weight:500;color:var(--text);
+  flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.lvl2-right{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:8px}
+.lvl2-count{font-size:0.67rem;color:var(--dim)}
+.lvl2-arrow{display:none}
+.lvl2-hdr.open .lvl2-arrow{transform:rotate(180deg);color:var(--gold)}
+.lvl2-hdr.open .lvl2-name{color:var(--gold)}
+
+.lvl2-body{display:block;background:#07070f}
+.lvl2-body.open{display:block}
+
+/* Niveau 3 — Titres */
+.srow{
+  display:flex;align-items:center;
+  padding:0 16px 0 56px;
+  min-height:46px;background:#07070f!important;
+  cursor:pointer;transition:background .1s;
+}
+.srow:hover{background:rgba(201,168,76,0.05)!important}
+.srow:hover .sadd{opacity:1}
+.srow:active{background:var(--gd)!important}
+.srow-inner{
+  flex:1;min-width:0;max-width:100%;padding:8px 0;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  display:flex;align-items:center;gap:8px;overflow:hidden;
+}
+.srow:last-child .srow-inner{border-bottom:none}
+.sdot{width:5px;height:5px;border-radius:50%;flex-shrink:0;opacity:0.4}
+.smain{flex:1;min-width:0;max-width:100%;overflow:hidden}
+.stitle{font-size:0.86rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#eee8d8!important;line-height:1.3;max-width:100%;display:block}
+.smeta{display:flex;align-items:center;gap:4px;margin-top:2px;overflow:hidden;max-width:100%}
+.sgenre{font-size:0.62rem;color:var(--dim)}
+.slang{font-size:0.6rem;color:var(--dim);background:var(--s3);border-radius:4px;padding:1px 5px;margin-left:2px}
+.sadd{width:26px;height:26px;border-radius:50%;background:var(--gold);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;opacity:0;transition:opacity .15s}
+.sadd svg{color:#07070f}
+
+/* ─── BEST OF ─── */
+.bestof-list{padding:0 0 110px;background:#07070f}
+.bo-row{display:flex;align-items:center;padding:0 14px;min-height:50px;background:#07070f!important;cursor:pointer;transition:background .1s}
+.bo-row:hover{background:rgba(201,168,76,0.06)!important}
+.bo-row:hover .sadd{opacity:1}
+.bo-inner{flex:1;min-width:0;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;gap:10px}
+.bo-row:last-child .bo-inner{border-bottom:none}
+.bo-rank{font-size:0.7rem;color:var(--dim);width:24px;text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums}
+
+/* ─── SEARCH ─── */
+.flat-list{padding:0 0 110px;background:#07070f}
+.no-res{text-align:center;padding:50px 20px;color:var(--dim);font-size:0.86rem;background:#07070f}
+
+/* ─── MY LIST ─── */
+.mylist{padding:12px 14px 110px;max-width:500px;margin:0 auto;background:#07070f}
+.my-empty{text-align:center;padding:55px 20px;color:var(--dim)}
+.my-empty .ico{font-size:2.4rem;margin-bottom:11px}
+.mi{display:flex;align-items:center;gap:10px;background:var(--s1);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:11px 12px;margin-bottom:7px;animation:sIn .22s ease}
+@keyframes sIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+.mi-tok{width:36px;height:36px;border-radius:50%;background:var(--gd);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-size:1rem;color:var(--gold);flex-shrink:0}
+.mi-info{flex:1;min-width:0}
+.mi-name{font-size:0.75rem;color:var(--gold);font-weight:600;margin-bottom:2px}
+.mi-t{font-size:0.85rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.mi-a{font-size:0.71rem;color:var(--mid);margin-top:1px}
+.mi-del{width:26px;height:26px;border-radius:50%;background:rgba(224,82,82,0.1);border:1px solid rgba(224,82,82,0.2);color:var(--red);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.85rem;flex-shrink:0;transition:all .13s}
+.mi-del:hover{background:rgba(224,82,82,0.25)}
+
+/* ─── SHEET ─── */
+.overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.82);backdrop-filter:blur(10px);align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:var(--s1);border:1px solid var(--gb);border-radius:22px 22px 0 0;padding:24px 20px 36px;width:100%;max-width:460px;animation:su .2s ease}
+@keyframes su{from{transform:translateY(35px);opacity:0}to{transform:translateY(0);opacity:1}}
+.sh-handle{width:34px;height:4px;background:var(--s3);border-radius:2px;margin:0 auto 20px}
+.sh-title{font-family:"Playfair Display",serif;font-size:1.2rem;line-height:1.3;margin-bottom:3px;color:var(--text)}
+.sh-artist{color:var(--gold);font-size:0.84rem;margin-bottom:7px}
+.sh-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.sh-tag{background:var(--s2);border-radius:6px;padding:3px 9px;font-size:0.68rem;color:var(--mid)}
+.sh-lbl{font-size:0.75rem;color:var(--dim);margin-bottom:6px;display:block}
+.sh-input{width:100%;background:var(--s2);border:1px solid rgba(255,255,255,0.09);border-radius:10px;color:var(--text);font-family:"DM Sans",sans-serif;font-size:0.93rem;padding:11px 14px;outline:none;transition:border-color .18s;margin-bottom:16px}
+.sh-input:focus{border-color:var(--gb)}
+.tok-row{display:flex;gap:8px;margin-bottom:20px}
+.tok{flex:1;aspect-ratio:1;max-height:50px;border-radius:11px;border:2px solid rgba(255,255,255,0.08);background:var(--s2);color:var(--text);font-size:0.95rem;font-weight:600;cursor:pointer;transition:all .13s}
+.tok:hover,.tok.on{border-color:var(--gold);background:var(--gd);color:var(--gold)}
+.sh-btns{display:flex;gap:8px}
+.btn{flex:1;padding:12px;border-radius:10px;font-family:"DM Sans",sans-serif;font-size:0.87rem;font-weight:500;cursor:pointer;border:none;transition:all .13s}
+.btn-c{background:var(--s2);color:var(--dim)}
+.btn-g{background:var(--gold);color:#07070f}
+.btn-g:hover{background:var(--gl)}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(65px);background:var(--green);color:#07070f;padding:9px 18px;border-radius:50px;font-weight:500;font-size:0.82rem;z-index:300;transition:transform .26s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(min-width:600px){.overlay{align-items:center}.sheet{border-radius:22px;max-width:410px}}
+</style>
+</head>
+<body>
+
+<div class="hero" id="hero">
+  <div class="hero-logo">
+    <span style="font-weight:400;letter-spacing:0.04em">S<span style="color:var(--gl)">amvel</span></span>
+    <span style="font-weight:400;color:var(--gl);letter-spacing:0.04em"> Piano</span>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="snum n1">1</div><div class="stxt"><b>Choisissez votre chanson</b> dans une collection ou via la recherche, puis appuyez sur le <b style="color:var(--gold);font-size:1rem">+</b> à droite du titre pour réserver</div></div>
+    <div class="step"><div class="snum n2">2</div><div class="stxt"><b>Entrez votre prénom</b> et votre <b>numéro de jeton</b><small>Vous avez un jeton ? C'est parti ! Sinon, récupérez-en un dès qu'un chanteur remonte sur scène !</small></div></div>
+    <div class="step"><div class="snum n3">3</div><div class="stxt"><b>Confirmez</b> — Samvel vous appellera par votre prénom ! 🎤</div></div>
+  </div>
+</div>
+
+<div class="hdr">
+  <div class="hdr-top">
+    <div class="srch">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input id="search" type="text" placeholder="Rechercher un titre, un artiste…" oninput="onSearch()" autocomplete="off" spellcheck="false">
+      <button class="clr" onclick="clearSearch()">×</button>
+    </div>
+    <div class="pill" id="pill">230</div><span id="myBadge" style="display:none;background:var(--gold);color:#07070f;border-radius:50%;width:18px;height:18px;font-size:0.6rem;font-weight:700;align-items:center;justify-content:center;margin-left:-8px;margin-top:-8px;flex-shrink:0"></span>
+    <button onclick="toggleMyList()" id="btnMaListe" style="background:var(--gd);border:1px solid var(--gb);color:var(--gold);border-radius:50%;padding:0;width:32px;height:32px;font-size:1rem;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center">🎟️</button>
+  </div>
+  <div class="col-tabs" id="colTabs"></div>
+  <button id="colToggle" onclick="toggleColGrid()" style="
+    width:100%;background:#07070f;border:none;border-bottom:1px solid rgba(255,255,255,0.05);
+    padding:4px 0 5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;
+    color:var(--dim);font-family:'DM Sans',sans-serif;font-size:0.65rem;letter-spacing:0.05em;
+  ">
+    <span id="colToggleLabel">Masquer</span>
+    <span id="colToggleArrow" style="font-size:0.55rem;transition:transform .25s">▲</span>
+  </button>
+</div>
+
+<div id="v-songs" class="view show">
+  <div class="lhdr">
+    <div><div class="lhdr-title" id="lTitle"></div><div class="lhdr-cnt" id="lCnt"></div></div>
+  </div>
+  <div id="slist"></div>
+  <div class="no-res" id="noRes" style="display:none">Aucun résultat 😕</div>
+</div>
+
+<div id="v-my" class="view">
+  <div class="lhdr">
+    <div><div class="lhdr-title">🎟️ Ma liste de réservations</div></div>
+    <button onclick="toggleMyList()" style="background:none;border:none;color:var(--dim);font-size:0.8rem;cursor:pointer">← Retour</button>
+  </div>
+  <div class="mylist" id="mylistEl"></div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <div class="sh-handle"></div>
+    <div class="sh-title" id="shTitle"></div>
+    <div class="sh-artist" id="shArtist"></div>
+    <div class="sh-tags" id="shTags"></div>
+    <label class="sh-lbl">👤 Votre prénom</label>
+    <input class="sh-input" id="shPrenom" type="text" placeholder="" autocomplete="given-name">
+    <label class="sh-lbl">🎟️ Votre numéro de jeton</label>
+    <div class="tok-row">
+      <button class="tok" onclick="pickTok(1)">1</button>
+      <button class="tok" onclick="pickTok(2)">2</button>
+      <button class="tok" onclick="pickTok(3)">3</button>
+      <button class="tok" onclick="pickTok(4)">4</button>
+      <button class="tok" onclick="pickTok(5)">5</button>
+    </div>
+    <div class="sh-btns">
+      <button class="btn btn-c" onclick="closeSheet()">Annuler</button>
+      <button class="btn btn-g" onclick="doReserve()">Réserver 🎤</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SONGS=[{"id": 1, "titre": "Ce rêve bleu", "artiste": "Aladdin", "style": "Disney", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 2, "titre": "Prince Ali", "artiste": "Aladdin", "style": "Disney", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 3, "titre": "Tout le monde veut devenir un cat", "artiste": "Les Aristochats", "style": "Disney", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 4, "titre": "Theme", "artiste": "La Belle et la Bête", "style": "Disney", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 5, "titre": "Un jour mon prince viendra (Blanche-Neige)", "artiste": "Frank Churchill", "style": "Disney", "initiale": "F", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 6, "titre": "Qui a peur du grand méchant loup? (Les 3 petits cochons)", "artiste": "Frank Churchill", "style": "Disney", "initiale": "F", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 7, "titre": "Ne m'oublie pas", "artiste": "Coco", "style": "Disney", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 8, "titre": "Ne parlons pas de Bruno", "artiste": "Encanto", "style": "Disney", "initiale": "E", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 9, "titre": "Je m'en vais", "artiste": "Frère des Ours", "style": "Disney", "initiale": "F", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 10, "titre": "Il en faut peu pour être heureux", "artiste": "Le Livre de la Jungle", "style": "Disney", "initiale": "L", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 11, "titre": "Être un homme comme vous", "artiste": "Le Livre de la Jungle", "style": "Disney", "initiale": "L", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 12, "titre": "Comme un homme", "artiste": "Mulan", "style": "Disney", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 13, "titre": "Réflexion", "artiste": "Mulan", "style": "Disney", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 14, "titre": "Sous l'océan", "artiste": "La Petite Sirène", "style": "Disney", "initiale": "P", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 15, "titre": "Les poissons", "artiste": "La Petite Sirène", "style": "Disney", "initiale": "P", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 16, "titre": "L'air du vent", "artiste": "La Petite Sirène", "style": "Disney", "initiale": "P", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 17, "titre": "Libérée Délivrée", "artiste": "La Reine des Neiges", "style": "Disney", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 18, "titre": "Je voudrais un bonhomme de neige", "artiste": "La Reine des Neiges", "style": "Disney", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 19, "titre": "Je voudrais être roi", "artiste": "Le Roi Lion", "style": "Disney", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 20, "titre": "L'amour brille sous les étoiles", "artiste": "Le Roi Lion", "style": "Disney", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 21, "titre": "Hakuna Matata", "artiste": "Le Roi Lion", "style": "Disney", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 22, "titre": "L'histoire de la vie", "artiste": "Le Roi Lion", "style": "Disney", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 23, "titre": "Can You Feel The Love Tonight (Elton John)", "artiste": "Le Roi Lion", "style": "Disney", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 24, "titre": "Je suis ton ami", "artiste": "Toy Story", "style": "Disney", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 25, "titre": "Le bleu lumière", "artiste": "Vaiana", "style": "Disney", "initiale": "V", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 26, "titre": "Pour les hommes", "artiste": "Vaiana", "style": "Disney", "initiale": "V", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 27, "titre": "Partir là-bas", "artiste": "Vaiana", "style": "Disney", "initiale": "V", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 28, "titre": "Dancing Queen", "artiste": "Mamma Mia", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Abba"}, {"id": 29, "titre": "Waterloo", "artiste": "Mamma Mia", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Abba"}, {"id": 30, "titre": "Mamma Mia", "artiste": "Mamma Mia", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Abba"}, {"id": 31, "titre": "Super Trouper", "artiste": "Mamma Mia", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Abba"}, {"id": 32, "titre": "The Winner Takes It All", "artiste": "Mamma Mia", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Abba"}, {"id": 33, "titre": "Gimme Gimme Gimme", "artiste": "Mamma Mia", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Abba"}, {"id": 34, "titre": "Skyfall", "artiste": "James Bond 007", "style": "Films/Séries", "initiale": "J", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Adèle"}, {"id": 35, "titre": "Eye In The Sky", "artiste": "The Last Dance", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Alan Parsons Project"}, {"id": 36, "titre": "Over The Rainbow", "artiste": "Le Magicien d'Oz", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Harold Arlen"}, {"id": 37, "titre": "Back To Black", "artiste": "Amy", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Amy Winehouse"}, {"id": 38, "titre": "Rehab", "artiste": "Amy", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Amy Winehouse"}, {"id": 39, "titre": "Valerie", "artiste": "Amy", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Amy Winehouse"}, {"id": 40, "titre": "A Forest", "artiste": "L'amour Ouf", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "The Cure"}, {"id": 41, "titre": "Just Like Heaven", "artiste": "L'amour Ouf", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "The Cure"}, {"id": 42, "titre": "J'aime regarder les filles", "artiste": "L'amour Ouf", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Patrick Coutin"}, {"id": 43, "titre": "Forever Young", "artiste": "L'amour Ouf", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Alphaville"}, {"id": 44, "titre": "Like A Virgin", "artiste": "L'amour Ouf", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Madonna"}, {"id": 45, "titre": "J'veux du soleil", "artiste": "Au P'tit Bonheur", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 46, "titre": "Comme ils disent", "artiste": "Monsieur Aznavour", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Charles Aznavour"}, {"id": 47, "titre": "Emmenez-moi", "artiste": "Monsieur Aznavour", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Charles Aznavour"}, {"id": 48, "titre": "Hier encore", "artiste": "Monsieur Aznavour", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Charles Aznavour"}, {"id": 49, "titre": "Mes emmerdes", "artiste": "Monsieur Aznavour", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Charles Aznavour"}, {"id": 50, "titre": "La Mamma", "artiste": "Monsieur Aznavour", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Charles Aznavour"}, {"id": 51, "titre": "Non je n'ai rien oublié", "artiste": "Monsieur Aznavour", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Charles Aznavour"}, {"id": 52, "titre": "Désormais", "artiste": "Monsieur Aznavour", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Charles Aznavour"}, {"id": 53, "titre": "J'me voyais déjà", "artiste": "Monsieur Aznavour", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Charles Aznavour"}, {"id": 54, "titre": "Les comédiens", "artiste": "Monsieur Aznavour", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Charles Aznavour"}, {"id": 55, "titre": "She", "artiste": "Monsieur Aznavour", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Charles Aznavour"}, {"id": 56, "titre": "La Bohème", "artiste": "Monsieur Aznavour", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Charles Aznavour"}, {"id": 57, "titre": "For Me… Formidable", "artiste": "Monsieur Aznavour", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Charles Aznavour"}, {"id": 58, "titre": "Elle est d'ailleurs", "artiste": "Podium", "style": "Films/Séries", "initiale": "P", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Pierre Bachelet"}, {"id": 59, "titre": "Calling You", "artiste": "Bagdad Cafe", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Bagdad Cafe"}, {"id": 60, "titre": "Sauver l'amour", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Daniel Balavoine"}, {"id": 61, "titre": "L'Aziza", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Daniel Balavoine"}, {"id": 62, "titre": "Barbie World", "artiste": "Barbie", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Nicki Minaj"}, {"id": 63, "titre": "Dance the Night", "artiste": "Barbie", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Dua Lipa"}, {"id": 64, "titre": "I'm Just Ken", "artiste": "Barbie", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Ryan Gosling"}, {"id": 65, "titre": "Pink", "artiste": "Barbie", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Lizzo"}, {"id": 66, "titre": "What Was I Made For?", "artiste": "Barbie", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Billie Eilish"}, {"id": 67, "titre": "Stayin' Alive", "artiste": "Saturday Night Fever", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Bee Gees"}, {"id": 68, "titre": "Le Paradis Blanc", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Michel Berger"}, {"id": 69, "titre": "You Take My Breath Away", "artiste": "Top Gun I", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Berlin"}, {"id": 70, "titre": "My Way", "artiste": "Better Man", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Frank Sinatra"}, {"id": 71, "titre": "Tout simplement (tout doucement)", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Bibie"}, {"id": 72, "titre": "Wonderful Life", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Black"}, {"id": 73, "titre": "Une autre histoire", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Gérard Blanc"}, {"id": 74, "titre": "Call Me", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Blondie"}, {"id": 75, "titre": "Boule de flipper", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Corynne Charby"}, {"id": 76, "titre": "Titine", "artiste": "Charlie Chaplin", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Charlie Chaplin"}, {"id": 77, "titre": "Smile", "artiste": "Charlie Chaplin", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Charlie Chaplin"}, {"id": 78, "titre": "Up Where We Belong", "artiste": "An Officer And A Gentleman", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Joe Cocker & Jennifer Warnes"}, {"id": 79, "titre": "La Carioca", "artiste": "La Cité de la Peur", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "La Cité de la Peur"}, {"id": 80, "titre": "La chanson d'Hélène", "artiste": "Les choses de la vie", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Les choses de la vie"}, {"id": 81, "titre": "Caresse sur l'océan", "artiste": "Les Choristes", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Les Choristes"}, {"id": 82, "titre": "Cerf-Volant", "artiste": "Les Choristes", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Les Choristes"}, {"id": 83, "titre": "Pépinot", "artiste": "Les Choristes", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Les Choristes"}, {"id": 84, "titre": "Vois sur ton chemin", "artiste": "Les Choristes", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Les Choristes"}, {"id": 85, "titre": "Reality", "artiste": "La Boum", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Vladimir Cosma"}, {"id": 86, "titre": "Mourir sur scène", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Dalida"}, {"id": 87, "titre": "Est-ce que tu viens pour les vacances?", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "David & Jonathan"}, {"id": 88, "titre": "Words", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "F.R. David"}, {"id": 89, "titre": "Nuit de Folie", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Début de Soirée"}, {"id": 90, "titre": "Voyage voyage", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Desirless"}, {"id": 91, "titre": "Femme libérée", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Cookie Dingler"}, {"id": 92, "titre": "(I've Had) The Time Of My Life", "artiste": "Dirty Dancing", "style": "Films/Séries", "initiale": "D", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Dirty Dancing"}, {"id": 93, "titre": "My Heart Will Go On", "artiste": "Titanic", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Céline Dion"}, {"id": 94, "titre": "Blowin' in the Wind", "artiste": "Un parfait inconnu", "style": "Films/Séries", "initiale": "U", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Bob Dylan"}, {"id": 95, "titre": "Mr. Tambourine Man", "artiste": "Un parfait inconnu", "style": "Films/Séries", "initiale": "U", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Bob Dylan"}, {"id": 96, "titre": "Like A Rolling Stone", "artiste": "Un parfait inconnu", "style": "Films/Séries", "initiale": "U", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Bob Dylan"}, {"id": 97, "titre": "Lose Yourself", "artiste": "8 Mile", "style": "Films/Séries", "initiale": "#", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Eminem"}, {"id": 98, "titre": "The Final Countdown", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Europe"}, {"id": 99, "titre": "Sweet Dreams", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Eurythmics"}, {"id": 100, "titre": "Fame (Irena Cara)", "artiste": "Fame", "style": "Films/Séries", "initiale": "F", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Fame"}, {"id": 101, "titre": "Joue pas", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "François Feldman & Joniece Jamison"}, {"id": 102, "titre": "Maniac (Michael Sembello)", "artiste": "Flashdance", "style": "Films/Séries", "initiale": "F", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Flashdance"}, {"id": 103, "titre": "Footloose (Kenny Loggins)", "artiste": "Footloose", "style": "Films/Séries", "initiale": "F", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Footloose"}, {"id": 104, "titre": "Cette année-là", "artiste": "Cloclo", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Claude François"}, {"id": 105, "titre": "Comme d'habitude", "artiste": "Cloclo", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Claude François"}, {"id": 106, "titre": "Bélinda", "artiste": "Cloclo", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Claude François"}, {"id": 107, "titre": "Le lundi au soleil", "artiste": "Cloclo", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Claude François"}, {"id": 108, "titre": "La mal aimée", "artiste": "Cloclo", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Claude François"}, {"id": 109, "titre": "Magnolias For Ever", "artiste": "Cloclo", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Claude François"}, {"id": 110, "titre": "Alexandrie Alexandra", "artiste": "Cloclo", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Claude François"}, {"id": 111, "titre": "Belles belles belles", "artiste": "Cloclo", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Claude François"}, {"id": 112, "titre": "La Javanaise (Gainsbourg (Vie héroïque))", "artiste": "Gainsbourg (Vie héroïque)", "style": "Films/Séries", "initiale": "G", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Serge Gainsbourg"}, {"id": 113, "titre": "Initials B.B. (Gainsbourg (Vie héroïque))", "artiste": "Gainsbourg (Vie héroïque)", "style": "Films/Séries", "initiale": "G", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Serge Gainsbourg"}, {"id": 114, "titre": "Le poinçonneur des lilas (Gainsbourg (Vie héroïque))", "artiste": "Gainsbourg (Vie héroïque)", "style": "Films/Séries", "initiale": "G", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Serge Gainsbourg"}, {"id": 115, "titre": "Poupée de Cire poupée de son", "artiste": "Cloclo", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "France Gall"}, {"id": 116, "titre": "Ella elle l'a", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "France Gall"}, {"id": 117, "titre": "Résiste", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "France Gall"}, {"id": 118, "titre": "Is That Alright?", "artiste": "A Star Is Born", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Lady Gaga"}, {"id": 119, "titre": "Shallow", "artiste": "A Star Is Born", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Lady Gaga"}, {"id": 120, "titre": "Always Remember Us This Way", "artiste": "A Star Is Born", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Lady Gaga"}, {"id": 121, "titre": "I'll Never Love Again", "artiste": "A Star Is Born", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Lady Gaga"}, {"id": 122, "titre": "Hold My Hand", "artiste": "Top Gun II", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Lady Gaga"}, {"id": 123, "titre": "Unchained Melody", "artiste": "Ghost", "style": "Films/Séries", "initiale": "G", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Ghost"}, {"id": 124, "titre": "Capitaine Abandonné", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Gold"}, {"id": 125, "titre": "Quand la musique est bonne", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "J.J. Goldman"}, {"id": 126, "titre": "Je te donne", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "J.J. Goldman"}, {"id": 127, "titre": "Sunny Afternoon", "artiste": "Good Morning England", "style": "Films/Séries", "initiale": "G", "langue": "FR/EN", "epoque": "Intemporel", "sub": "The Kinks"}, {"id": 128, "titre": "Let's Dance", "artiste": "Good Morning England", "style": "Films/Séries", "initiale": "G", "langue": "FR/EN", "epoque": "Intemporel", "sub": "David Bowie"}, {"id": 129, "titre": "A Whiter Shade Of Pale", "artiste": "Good Morning England", "style": "Films/Séries", "initiale": "G", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Procol Harum"}, {"id": 130, "titre": "Nights In White Satin", "artiste": "Good Morning England", "style": "Films/Séries", "initiale": "G", "langue": "FR/EN", "epoque": "Intemporel", "sub": "The Moody Blues"}, {"id": 131, "titre": "The End Of The World", "artiste": "Good Morning England", "style": "Films/Séries", "initiale": "G", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Skeeter Davis"}, {"id": 132, "titre": "The Letter", "artiste": "Good Morning England", "style": "Films/Séries", "initiale": "G", "langue": "FR/EN", "epoque": "Intemporel", "sub": "The Box Tops"}, {"id": 133, "titre": "Love Me Like You Do", "artiste": "50 nuances de grey", "style": "Films/Séries", "initiale": "#", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Ellie Goulding"}, {"id": 134, "titre": "Summer Nights", "artiste": "Grease", "style": "Films/Séries", "initiale": "G", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Grease"}, {"id": 135, "titre": "You're The One That I Want", "artiste": "Grease", "style": "Films/Séries", "initiale": "G", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Grease"}, {"id": 136, "titre": "A Million Dreams", "artiste": "The Greatest Showman", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "The Greatest Showman"}, {"id": 137, "titre": "The Greatest Show", "artiste": "The Greatest Showman", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "The Greatest Showman"}, {"id": 138, "titre": "The Other Side", "artiste": "The Greatest Showman", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "The Greatest Showman"}, {"id": 139, "titre": "Le Jerk", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Thierry Hazard"}, {"id": 140, "titre": "Born To Be Alive", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Patrick Hernandez"}, {"id": 141, "titre": "I Will Always Love You", "artiste": "The Bodyguard", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Whitney Houston"}, {"id": 142, "titre": "City Of Stars", "artiste": "Lalaland", "style": "Films/Séries", "initiale": "L", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Justin Hurwitz"}, {"id": 143, "titre": "Mia & Sebastian's Theme", "artiste": "Lalaland", "style": "Films/Séries", "initiale": "L", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Justin Hurwitz"}, {"id": 144, "titre": "Another Day Of Sun", "artiste": "Lalaland", "style": "Films/Séries", "initiale": "L", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Justin Hurwitz"}, {"id": 145, "titre": "Les Démons de Minuit", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Images"}, {"id": 146, "titre": "L'aventurier", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Indochine"}, {"id": 147, "titre": "Billie Jean", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Michael Jackson"}, {"id": 148, "titre": "Thriller", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Michael Jackson"}, {"id": 149, "titre": "Your Song", "artiste": "Rocketman", "style": "Films/Séries", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Elton John"}, {"id": 150, "titre": "Crocodile Rock", "artiste": "Rocketman", "style": "Films/Séries", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Elton John"}, {"id": 151, "titre": "Tiny Dancer", "artiste": "Rocketman", "style": "Films/Séries", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Elton John"}, {"id": 152, "titre": "Don't Go Breaking My Heart", "artiste": "Rocketman", "style": "Films/Séries", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Elton John"}, {"id": 153, "titre": "Rocket Man", "artiste": "Rocketman", "style": "Films/Séries", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Elton John"}, {"id": 154, "titre": "Don't Let The Sun Go Down On Me", "artiste": "Rocketman", "style": "Films/Séries", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Elton John"}, {"id": 155, "titre": "Sorry Seems To Be The Hardest Word", "artiste": "Rocketman", "style": "Films/Séries", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Elton John"}, {"id": 156, "titre": "Bennie & The Jets", "artiste": "Rocketman", "style": "Films/Séries", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Elton John"}, {"id": 157, "titre": "Goodbye Yellow Brick Road", "artiste": "Rocketman", "style": "Films/Séries", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Elton John"}, {"id": 158, "titre": "I'm Still Standing", "artiste": "Rocketman", "style": "Films/Séries", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Elton John"}, {"id": 159, "titre": "See You Again", "artiste": "Fast & Furious", "style": "Films/Séries", "initiale": "F", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Wiz Khalifa & Charlie Puth"}, {"id": 160, "titre": "Bang Bang - My Baby Shot Me Down", "artiste": "Kill Bill", "style": "Films/Séries", "initiale": "K", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Nancy Sinatra"}, {"id": 161, "titre": "Nightcall", "artiste": "Drive", "style": "Films/Séries", "initiale": "D", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Kavinsky"}, {"id": 162, "titre": "Coeur de loup", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Philippe Lafontaine"}, {"id": 163, "titre": "Time After Time", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Cindy Lauper"}, {"id": 164, "titre": "Africa", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Rose Laurens"}, {"id": 165, "titre": "I Will Wait For You", "artiste": "Les parapluies de Cherbourg", "style": "Films/Séries", "initiale": "P", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Michel Legrand"}, {"id": 166, "titre": "Les Moulins de mon coeur", "artiste": "L'Affaire Thomas Crown", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Michel Legrand"}, {"id": 167, "titre": "Chanson des jumelles", "artiste": "Les demoiselles de Rochefort", "style": "Films/Séries", "initiale": "D", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Michel Legrand"}, {"id": 168, "titre": "Les brunes comptent pas pour des prunes", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Lio"}, {"id": 169, "titre": "All I Want For Christmas Is You", "artiste": "Love Actually", "style": "Films/Séries", "initiale": "L", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Mariah Carey"}, {"id": 170, "titre": "Le mendiant de l'amour", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Enrico Macias"}, {"id": 171, "titre": "En rouge et noir", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Jeanne Mas"}, {"id": 172, "titre": "Toute première fois", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Jeanne Mas"}, {"id": 173, "titre": "Y'a d'la joie", "artiste": "Monsieur Aznavour", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Charles Trenet"}, {"id": 174, "titre": "L'accordéoniste", "artiste": "Monsieur Aznavour", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Edith Piaf"}, {"id": 175, "titre": "Mon amant de Saint-Jean", "artiste": "Monsieur Aznavour", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Monsieur Aznavour"}, {"id": 176, "titre": "Sous le ciel de Paris", "artiste": "Monsieur Aznavour", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Monsieur Aznavour"}, {"id": 177, "titre": "On va s'aimer", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Gilbert Montagné"}, {"id": 178, "titre": "Les sunlights des tropiques", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Gilbert Montagné"}, {"id": 179, "titre": "Elephant Love Medley", "artiste": "Moulin Rouge", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Moulin Rouge"}, {"id": 180, "titre": "La complainte de la butte", "artiste": "Moulin Rouge", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Moulin Rouge"}, {"id": 181, "titre": "Lady Marmalade", "artiste": "Moulin Rouge", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Moulin Rouge"}, {"id": 182, "titre": "Your Song", "artiste": "Moulin Rouge", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Moulin Rouge"}, {"id": 183, "titre": "Le Tourbillon de la vie", "artiste": "Jules et Jim", "style": "Films/Séries", "initiale": "J", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Jeanne Moreau"}, {"id": 184, "titre": "Feeling Good", "artiste": "Sept Vies", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Muse"}, {"id": 185, "titre": "Come As You Are", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Nirvana"}, {"id": 186, "titre": "Smells Like Teen Spirit", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Nirvana"}, {"id": 187, "titre": "Joe le taxi", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Vanessa Paradis"}, {"id": 188, "titre": "Ghostbusters", "artiste": "Ghostbusters", "style": "Films/Séries", "initiale": "G", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Ray Parker"}, {"id": 189, "titre": "Partenaire Particulier", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Partenaire Particulier"}, {"id": 190, "titre": "Le coup de folie", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Thierry Pastor"}, {"id": 191, "titre": "Besoin de rien envie de toi", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Peter & Sloane"}, {"id": 192, "titre": "A Thousand Years", "artiste": "Twilight", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Christina Perri"}, {"id": 193, "titre": "Oh Pretty Woman", "artiste": "Pretty Woman", "style": "Films/Séries", "initiale": "P", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Roy Orbison"}, {"id": 194, "titre": "You Never Can Tell", "artiste": "Pulp Fiction", "style": "Films/Séries", "initiale": "P", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Chuck Berry"}, {"id": 195, "titre": "Purple Rain", "artiste": "Purple Rain", "style": "Films/Séries", "initiale": "P", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Prince"}, {"id": 196, "titre": "Somebody To Love", "artiste": "Bohemian Rhapsody", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Queen"}, {"id": 197, "titre": "Bohemian Rhapsody", "artiste": "Bohemian Rhapsody", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Queen"}, {"id": 198, "titre": "Love Of My Life", "artiste": "Bohemian Rhapsody", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Queen"}, {"id": 199, "titre": "We Will Rock You", "artiste": "Bohemian Rhapsody", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Queen"}, {"id": 200, "titre": "I Want To Break Free", "artiste": "Bohemian Rhapsody", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Queen"}, {"id": 201, "titre": "Under Pressure", "artiste": "Bohemian Rhapsody", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Queen"}, {"id": 202, "titre": "Who Wants To Live Forever", "artiste": "Bohemian Rhapsody", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Queen"}, {"id": 203, "titre": "We Are The Champions", "artiste": "Bohemian Rhapsody", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Queen"}, {"id": 204, "titre": "Don't Stop Me Now", "artiste": "Bohemian Rhapsody", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Queen"}, {"id": 205, "titre": "The Show Must Go On", "artiste": "Bohemian Rhapsody", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Queen"}, {"id": 206, "titre": "Seasons Of Love", "artiste": "RENT", "style": "Films/Séries", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": "RENT"}, {"id": 207, "titre": "The Power Of Love", "artiste": "Retour vers le futur", "style": "Films/Séries", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Huey Lewis and the News"}, {"id": 208, "titre": "Lift Me Up", "artiste": "Black Panther", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Rihanna"}, {"id": 209, "titre": "Eye Of The Tiger", "artiste": "Rocky III", "style": "Films/Séries", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Survivor"}, {"id": 210, "titre": "Les Lacs du Connemara", "artiste": "Le Sens de la fête", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Michel Sardou"}, {"id": 211, "titre": "Chanson sur ma drôle de vie", "artiste": "Tout ce qui brille", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Véronique Sanson"}, {"id": 212, "titre": "Wind Of Change", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Scorpions"}, {"id": 213, "titre": "Kiss From a Rose", "artiste": "Batman Forever", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Seal"}, {"id": 214, "titre": "I'm a Believer", "artiste": "Shrek", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Smash Mouth"}, {"id": 215, "titre": "Don't You (Forget About Me)", "artiste": "The Breakfast Club", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Simple Minds"}, {"id": 216, "titre": "Mrs. Robinson", "artiste": "Le Lauréat", "style": "Films/Séries", "initiale": "L", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Simon & Garfunkel"}, {"id": 217, "titre": "Fly Me To The Moon", "artiste": "Wall Street", "style": "Films/Séries", "initiale": "W", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Frank Sinatra"}, {"id": 218, "titre": "To Find You", "artiste": "Sing Street", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Sing Street"}, {"id": 219, "titre": "I Will Follow Him", "artiste": "Sister Act", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Sister Act"}, {"id": 220, "titre": "Oh Happy Day", "artiste": "Sister Act", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Sister Act"}, {"id": 221, "titre": "Writing's On The Wall", "artiste": "Spectre", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Sam Smith"}, {"id": 222, "titre": "Foule Sentimentale", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Alain Souchon"}, {"id": 223, "titre": "Mystery Of Love", "artiste": "Call Me By Your Name", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Sufjan Stevens"}, {"id": 224, "titre": "Holding Out For a Hero", "artiste": "Footloose / Shrek 2", "style": "Films/Séries", "initiale": "F", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Bonnie Tyler"}, {"id": 225, "titre": "Can't Stop The Feeling!", "artiste": "Trolls", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Justin Timberlake"}, {"id": 226, "titre": "T'as le look coco", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Laroche Valmont"}, {"id": 227, "titre": "Wake Me Up Before You Go-Go", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Wham"}, {"id": 228, "titre": "Feel", "artiste": "Better Man", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Robbie Williams"}, {"id": 229, "titre": "Angels", "artiste": "Better Man", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Robbie Williams"}, {"id": 230, "titre": "Happy", "artiste": "Moi moche et méchant 2", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Pharrell Williams"}, {"id": 231, "titre": "Dancing Queen", "artiste": "Abba", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Mamma Mia"}, {"id": 232, "titre": "Waterloo", "artiste": "Abba", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Mamma Mia"}, {"id": 233, "titre": "Mamma Mia", "artiste": "Abba", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Mamma Mia"}, {"id": 234, "titre": "Super Trouper", "artiste": "Abba", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Mamma Mia"}, {"id": 235, "titre": "The Winner Takes It All", "artiste": "Abba", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Mamma Mia"}, {"id": 236, "titre": "Gimme Gimme Gimme", "artiste": "Abba", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Mamma Mia"}, {"id": 237, "titre": "Skyfall", "artiste": "Adèle", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "James Bond 007"}, {"id": 238, "titre": "Eye In The Sky", "artiste": "Alan Parsons Project", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "The Last Dance"}, {"id": 239, "titre": "Over The Rainbow", "artiste": "Harold Arlen", "style": "Films/Séries", "initiale": "H", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Le Magicien d'Oz"}, {"id": 240, "titre": "Back To Black", "artiste": "Amy Winehouse", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Amy"}, {"id": 241, "titre": "Rehab", "artiste": "Amy Winehouse", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Amy"}, {"id": 242, "titre": "Valerie", "artiste": "Amy Winehouse", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Amy"}, {"id": 243, "titre": "A Forest", "artiste": "The Cure", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "L'amour Ouf"}, {"id": 244, "titre": "Just Like Heaven", "artiste": "The Cure", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "L'amour Ouf"}, {"id": 245, "titre": "J'aime regarder les filles", "artiste": "Patrick Coutin", "style": "Films/Séries", "initiale": "P", "langue": "FR/EN", "epoque": "Intemporel", "sub": "L'amour Ouf"}, {"id": 246, "titre": "Forever Young", "artiste": "Alphaville", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "L'amour Ouf"}, {"id": 247, "titre": "Like A Virgin", "artiste": "Madonna", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "L'amour Ouf"}, {"id": 248, "titre": "J'veux du soleil", "artiste": "Stars 80", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Au P'tit Bonheur"}, {"id": 249, "titre": "Comme ils disent", "artiste": "Charles Aznavour", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Monsieur Aznavour"}, {"id": 250, "titre": "Emmenez-moi", "artiste": "Charles Aznavour", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Monsieur Aznavour"}, {"id": 251, "titre": "Hier encore", "artiste": "Charles Aznavour", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Monsieur Aznavour"}, {"id": 252, "titre": "Mes emmerdes", "artiste": "Charles Aznavour", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Monsieur Aznavour"}, {"id": 253, "titre": "La Mamma", "artiste": "Charles Aznavour", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Monsieur Aznavour"}, {"id": 254, "titre": "Non je n'ai rien oublié", "artiste": "Charles Aznavour", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Monsieur Aznavour"}, {"id": 255, "titre": "Désormais", "artiste": "Charles Aznavour", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Monsieur Aznavour"}, {"id": 256, "titre": "J'me voyais déjà", "artiste": "Charles Aznavour", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Monsieur Aznavour"}, {"id": 257, "titre": "Les comédiens", "artiste": "Charles Aznavour", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Monsieur Aznavour"}, {"id": 258, "titre": "She", "artiste": "Charles Aznavour", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Monsieur Aznavour"}, {"id": 259, "titre": "La Bohème", "artiste": "Charles Aznavour", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Monsieur Aznavour"}, {"id": 260, "titre": "For Me… Formidable", "artiste": "Charles Aznavour", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Monsieur Aznavour"}, {"id": 261, "titre": "Elle est d'ailleurs", "artiste": "Pierre Bachelet", "style": "Films/Séries", "initiale": "P", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Podium"}, {"id": 262, "titre": "Calling You", "artiste": "Bagdad Cafe", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Bagdad Cafe"}, {"id": 263, "titre": "Sauver l'amour", "artiste": "Daniel Balavoine", "style": "Films/Séries", "initiale": "D", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 264, "titre": "L'Aziza", "artiste": "Daniel Balavoine", "style": "Films/Séries", "initiale": "D", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 265, "titre": "Barbie World", "artiste": "Nicki Minaj", "style": "Films/Séries", "initiale": "N", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Barbie"}, {"id": 266, "titre": "Dance the Night", "artiste": "Dua Lipa", "style": "Films/Séries", "initiale": "D", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Barbie"}, {"id": 267, "titre": "I'm Just Ken", "artiste": "Ryan Gosling", "style": "Films/Séries", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Barbie"}, {"id": 268, "titre": "Pink", "artiste": "Lizzo", "style": "Films/Séries", "initiale": "L", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Barbie"}, {"id": 269, "titre": "What Was I Made For?", "artiste": "Billie Eilish", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Barbie"}, {"id": 270, "titre": "Stayin' Alive", "artiste": "Bee Gees", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Saturday Night Fever"}, {"id": 271, "titre": "Le Paradis Blanc", "artiste": "Michel Berger", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 272, "titre": "You Take My Breath Away", "artiste": "Berlin", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Top Gun I"}, {"id": 273, "titre": "My Way", "artiste": "Frank Sinatra", "style": "Films/Séries", "initiale": "F", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Better Man"}, {"id": 274, "titre": "Tout simplement (tout doucement)", "artiste": "Bibie", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 275, "titre": "Wonderful Life", "artiste": "Black", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 276, "titre": "Une autre histoire", "artiste": "Gérard Blanc", "style": "Films/Séries", "initiale": "G", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 277, "titre": "Call Me", "artiste": "Blondie", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 278, "titre": "Boule de flipper", "artiste": "Corynne Charby", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 279, "titre": "Titine", "artiste": "Charlie Chaplin", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 280, "titre": "Smile", "artiste": "Charlie Chaplin", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": ""}, {"id": 281, "titre": "Up Where We Belong", "artiste": "Joe Cocker & Jennifer Warnes", "style": "Films/Séries", "initiale": "J", "langue": "FR/EN", "epoque": "Intemporel", "sub": "An Officer And A Gentleman"}, {"id": 282, "titre": "La Carioca", "artiste": "La Cité de la Peur", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "La Cité de la Peur"}, {"id": 283, "titre": "La chanson d'Hélène", "artiste": "Les choses de la vie", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Les choses de la vie"}, {"id": 284, "titre": "Caresse sur l'océan", "artiste": "Les Choristes", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Les Choristes"}, {"id": 285, "titre": "Cerf-Volant", "artiste": "Les Choristes", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Les Choristes"}, {"id": 286, "titre": "Pépinot", "artiste": "Les Choristes", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Les Choristes"}, {"id": 287, "titre": "Vois sur ton chemin", "artiste": "Les Choristes", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Les Choristes"}, {"id": 288, "titre": "Reality", "artiste": "Vladimir Cosma", "style": "Films/Séries", "initiale": "V", "langue": "FR/EN", "epoque": "Intemporel", "sub": "La Boum"}, {"id": 289, "titre": "Mourir sur scène", "artiste": "Dalida", "style": "Films/Séries", "initiale": "D", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 290, "titre": "Est-ce que tu viens pour les vacances?", "artiste": "David & Jonathan", "style": "Films/Séries", "initiale": "D", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 291, "titre": "Words", "artiste": "F.R. David", "style": "Films/Séries", "initiale": "F", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 292, "titre": "Nuit de Folie", "artiste": "Début de Soirée", "style": "Films/Séries", "initiale": "D", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 293, "titre": "Voyage voyage", "artiste": "Desirless", "style": "Films/Séries", "initiale": "D", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 294, "titre": "Femme libérée", "artiste": "Cookie Dingler", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 295, "titre": "(I've Had) The Time Of My Life", "artiste": "Dirty Dancing", "style": "Films/Séries", "initiale": "D", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Dirty Dancing"}, {"id": 296, "titre": "My Heart Will Go On", "artiste": "Céline Dion", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Titanic"}, {"id": 297, "titre": "Blowin' in the Wind", "artiste": "Bob Dylan", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Un parfait inconnu"}, {"id": 298, "titre": "Mr. Tambourine Man", "artiste": "Bob Dylan", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Un parfait inconnu"}, {"id": 299, "titre": "Like A Rolling Stone", "artiste": "Bob Dylan", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Un parfait inconnu"}, {"id": 300, "titre": "Lose Yourself", "artiste": "Eminem", "style": "Films/Séries", "initiale": "E", "langue": "FR/EN", "epoque": "Intemporel", "sub": "8 Mile"}, {"id": 301, "titre": "The Final Countdown", "artiste": "Europe", "style": "Films/Séries", "initiale": "E", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 302, "titre": "Sweet Dreams", "artiste": "Eurythmics", "style": "Films/Séries", "initiale": "E", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 303, "titre": "Fame (Irena Cara)", "artiste": "Fame", "style": "Films/Séries", "initiale": "F", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Fame"}, {"id": 304, "titre": "Joue pas", "artiste": "François Feldman & Joniece Jamison", "style": "Films/Séries", "initiale": "F", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 305, "titre": "Maniac (Michael Sembello)", "artiste": "Flashdance", "style": "Films/Séries", "initiale": "F", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Flashdance"}, {"id": 306, "titre": "Footloose (Kenny Loggins)", "artiste": "Footloose", "style": "Films/Séries", "initiale": "F", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Footloose"}, {"id": 307, "titre": "Cette année-là", "artiste": "Claude François", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Cloclo"}, {"id": 308, "titre": "Comme d'habitude", "artiste": "Claude François", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Cloclo"}, {"id": 309, "titre": "Bélinda", "artiste": "Claude François", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Cloclo"}, {"id": 310, "titre": "Le lundi au soleil", "artiste": "Claude François", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Cloclo"}, {"id": 311, "titre": "La mal aimée", "artiste": "Claude François", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Cloclo"}, {"id": 312, "titre": "Magnolias For Ever", "artiste": "Claude François", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Cloclo"}, {"id": 313, "titre": "Alexandrie Alexandra", "artiste": "Claude François", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Cloclo"}, {"id": 314, "titre": "Belles belles belles", "artiste": "Claude François", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Cloclo"}, {"id": 315, "titre": "La Javanaise (Gainsbourg (Vie héroïque))", "artiste": "Serge Gainsbourg", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Gainsbourg (Vie héroïque)"}, {"id": 316, "titre": "Initials B.B. (Gainsbourg (Vie héroïque))", "artiste": "Serge Gainsbourg", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Gainsbourg (Vie héroïque)"}, {"id": 317, "titre": "Le poinçonneur des lilas (Gainsbourg (Vie héroïque))", "artiste": "Serge Gainsbourg", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Gainsbourg (Vie héroïque)"}, {"id": 318, "titre": "Poupée de Cire poupée de son", "artiste": "France Gall", "style": "Films/Séries", "initiale": "F", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Cloclo"}, {"id": 319, "titre": "Ella elle l'a", "artiste": "France Gall", "style": "Films/Séries", "initiale": "F", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 320, "titre": "Résiste", "artiste": "France Gall", "style": "Films/Séries", "initiale": "F", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 321, "titre": "Is That Alright?", "artiste": "Lady Gaga", "style": "Films/Séries", "initiale": "L", "langue": "FR/EN", "epoque": "Intemporel", "sub": "A Star Is Born"}, {"id": 322, "titre": "Shallow", "artiste": "Lady Gaga", "style": "Films/Séries", "initiale": "L", "langue": "FR/EN", "epoque": "Intemporel", "sub": "A Star Is Born"}, {"id": 323, "titre": "Always Remember Us This Way", "artiste": "Lady Gaga", "style": "Films/Séries", "initiale": "L", "langue": "FR/EN", "epoque": "Intemporel", "sub": "A Star Is Born"}, {"id": 324, "titre": "I'll Never Love Again", "artiste": "Lady Gaga", "style": "Films/Séries", "initiale": "L", "langue": "FR/EN", "epoque": "Intemporel", "sub": "A Star Is Born"}, {"id": 325, "titre": "Hold My Hand", "artiste": "Lady Gaga", "style": "Films/Séries", "initiale": "L", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Top Gun II"}, {"id": 326, "titre": "Unchained Melody", "artiste": "Ghost", "style": "Films/Séries", "initiale": "G", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Ghost"}, {"id": 327, "titre": "Capitaine Abandonné", "artiste": "Gold", "style": "Films/Séries", "initiale": "G", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 328, "titre": "Quand la musique est bonne", "artiste": "J.J. Goldman", "style": "Films/Séries", "initiale": "J", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 329, "titre": "Je te donne", "artiste": "J.J. Goldman", "style": "Films/Séries", "initiale": "J", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 330, "titre": "Sunny Afternoon", "artiste": "The Kinks", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Good Morning England"}, {"id": 331, "titre": "Let's Dance", "artiste": "David Bowie", "style": "Films/Séries", "initiale": "D", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Good Morning England"}, {"id": 332, "titre": "A Whiter Shade Of Pale", "artiste": "Procol Harum", "style": "Films/Séries", "initiale": "P", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Good Morning England"}, {"id": 333, "titre": "Nights In White Satin", "artiste": "The Moody Blues", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Good Morning England"}, {"id": 334, "titre": "The End Of The World", "artiste": "Skeeter Davis", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Good Morning England"}, {"id": 335, "titre": "The Letter", "artiste": "The Box Tops", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Good Morning England"}, {"id": 336, "titre": "Love Me Like You Do", "artiste": "Ellie Goulding", "style": "Films/Séries", "initiale": "E", "langue": "FR/EN", "epoque": "Intemporel", "sub": "50 nuances de grey"}, {"id": 337, "titre": "Summer Nights", "artiste": "Grease", "style": "Films/Séries", "initiale": "G", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Grease"}, {"id": 338, "titre": "You're The One That I Want", "artiste": "Grease", "style": "Films/Séries", "initiale": "G", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Grease"}, {"id": 339, "titre": "A Million Dreams", "artiste": "The Greatest Showman", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "The Greatest Showman"}, {"id": 340, "titre": "The Greatest Show", "artiste": "The Greatest Showman", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "The Greatest Showman"}, {"id": 341, "titre": "The Other Side", "artiste": "The Greatest Showman", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "The Greatest Showman"}, {"id": 342, "titre": "Le Jerk", "artiste": "Thierry Hazard", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 343, "titre": "Born To Be Alive", "artiste": "Patrick Hernandez", "style": "Films/Séries", "initiale": "P", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 344, "titre": "I Will Always Love You", "artiste": "Whitney Houston", "style": "Films/Séries", "initiale": "W", "langue": "FR/EN", "epoque": "Intemporel", "sub": "The Bodyguard"}, {"id": 345, "titre": "City Of Stars", "artiste": "Justin Hurwitz", "style": "Films/Séries", "initiale": "J", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Lalaland"}, {"id": 346, "titre": "Mia & Sebastian's Theme", "artiste": "Justin Hurwitz", "style": "Films/Séries", "initiale": "J", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Lalaland"}, {"id": 347, "titre": "Another Day Of Sun", "artiste": "Justin Hurwitz", "style": "Films/Séries", "initiale": "J", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Lalaland"}, {"id": 348, "titre": "Les Démons de Minuit", "artiste": "Images", "style": "Films/Séries", "initiale": "I", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 349, "titre": "L'aventurier", "artiste": "Indochine", "style": "Films/Séries", "initiale": "I", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 350, "titre": "Billie Jean", "artiste": "Michael Jackson", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 351, "titre": "Thriller", "artiste": "Michael Jackson", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 352, "titre": "Your Song", "artiste": "Elton John", "style": "Films/Séries", "initiale": "E", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Rocketman"}, {"id": 353, "titre": "Crocodile Rock", "artiste": "Elton John", "style": "Films/Séries", "initiale": "E", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Rocketman"}, {"id": 354, "titre": "Tiny Dancer", "artiste": "Elton John", "style": "Films/Séries", "initiale": "E", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Rocketman"}, {"id": 355, "titre": "Don't Go Breaking My Heart", "artiste": "Elton John", "style": "Films/Séries", "initiale": "E", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Rocketman"}, {"id": 356, "titre": "Rocket Man", "artiste": "Elton John", "style": "Films/Séries", "initiale": "E", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Rocketman"}, {"id": 357, "titre": "Don't Let The Sun Go Down On Me", "artiste": "Elton John", "style": "Films/Séries", "initiale": "E", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Rocketman"}, {"id": 358, "titre": "Sorry Seems To Be The Hardest Word", "artiste": "Elton John", "style": "Films/Séries", "initiale": "E", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Rocketman"}, {"id": 359, "titre": "Bennie & The Jets", "artiste": "Elton John", "style": "Films/Séries", "initiale": "E", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Rocketman"}, {"id": 360, "titre": "Goodbye Yellow Brick Road", "artiste": "Elton John", "style": "Films/Séries", "initiale": "E", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Rocketman"}, {"id": 361, "titre": "I'm Still Standing", "artiste": "Elton John", "style": "Films/Séries", "initiale": "E", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Rocketman"}, {"id": 362, "titre": "See You Again", "artiste": "Wiz Khalifa & Charlie Puth", "style": "Films/Séries", "initiale": "W", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Fast & Furious"}, {"id": 363, "titre": "Bang Bang - My Baby Shot Me Down", "artiste": "Nancy Sinatra", "style": "Films/Séries", "initiale": "N", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Kill Bill"}, {"id": 364, "titre": "Nightcall", "artiste": "Kavinsky", "style": "Films/Séries", "initiale": "K", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Drive"}, {"id": 365, "titre": "Coeur de loup", "artiste": "Philippe Lafontaine", "style": "Films/Séries", "initiale": "P", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 366, "titre": "Time After Time", "artiste": "Cindy Lauper", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 367, "titre": "Africa", "artiste": "Rose Laurens", "style": "Films/Séries", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 368, "titre": "I Will Wait For You", "artiste": "Michel Legrand", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Les parapluies de Cherbourg"}, {"id": 369, "titre": "Les Moulins de mon coeur", "artiste": "Michel Legrand", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "L'Affaire Thomas Crown"}, {"id": 370, "titre": "Chanson des jumelles", "artiste": "Michel Legrand", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Les demoiselles de Rochefort"}, {"id": 371, "titre": "Les brunes comptent pas pour des prunes", "artiste": "Lio", "style": "Films/Séries", "initiale": "L", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 372, "titre": "All I Want For Christmas Is You", "artiste": "Mariah Carey", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Love Actually"}, {"id": 373, "titre": "Le mendiant de l'amour", "artiste": "Enrico Macias", "style": "Films/Séries", "initiale": "E", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 374, "titre": "En rouge et noir", "artiste": "Jeanne Mas", "style": "Films/Séries", "initiale": "J", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 375, "titre": "Toute première fois", "artiste": "Jeanne Mas", "style": "Films/Séries", "initiale": "J", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 376, "titre": "Y'a d'la joie", "artiste": "Charles Trenet", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Monsieur Aznavour"}, {"id": 377, "titre": "L'accordéoniste", "artiste": "Edith Piaf", "style": "Films/Séries", "initiale": "E", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Monsieur Aznavour"}, {"id": 378, "titre": "Mon amant de Saint-Jean", "artiste": "Monsieur Aznavour", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Monsieur Aznavour"}, {"id": 379, "titre": "Sous le ciel de Paris", "artiste": "Monsieur Aznavour", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Monsieur Aznavour"}, {"id": 380, "titre": "On va s'aimer", "artiste": "Gilbert Montagné", "style": "Films/Séries", "initiale": "G", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 381, "titre": "Les sunlights des tropiques", "artiste": "Gilbert Montagné", "style": "Films/Séries", "initiale": "G", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 382, "titre": "Elephant Love Medley", "artiste": "Moulin Rouge", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Moulin Rouge"}, {"id": 383, "titre": "La complainte de la butte", "artiste": "Moulin Rouge", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Moulin Rouge"}, {"id": 384, "titre": "Lady Marmalade", "artiste": "Moulin Rouge", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Moulin Rouge"}, {"id": 385, "titre": "Your Song", "artiste": "Moulin Rouge", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Moulin Rouge"}, {"id": 386, "titre": "Le Tourbillon de la vie", "artiste": "Jeanne Moreau", "style": "Films/Séries", "initiale": "J", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Jules et Jim"}, {"id": 387, "titre": "Feeling Good", "artiste": "Muse", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Sept Vies"}, {"id": 388, "titre": "Come As You Are", "artiste": "Nirvana", "style": "Films/Séries", "initiale": "N", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 389, "titre": "Smells Like Teen Spirit", "artiste": "Nirvana", "style": "Films/Séries", "initiale": "N", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 390, "titre": "Joe le taxi", "artiste": "Vanessa Paradis", "style": "Films/Séries", "initiale": "V", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 391, "titre": "Ghostbusters", "artiste": "Ray Parker", "style": "Films/Séries", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Ghostbusters"}, {"id": 392, "titre": "Partenaire Particulier", "artiste": "Partenaire Particulier", "style": "Films/Séries", "initiale": "P", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 393, "titre": "Le coup de folie", "artiste": "Thierry Pastor", "style": "Films/Séries", "initiale": "T", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 394, "titre": "Besoin de rien envie de toi", "artiste": "Peter & Sloane", "style": "Films/Séries", "initiale": "P", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 395, "titre": "A Thousand Years", "artiste": "Christina Perri", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Twilight"}, {"id": 396, "titre": "Oh Pretty Woman", "artiste": "Roy Orbison", "style": "Films/Séries", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Pretty Woman"}, {"id": 397, "titre": "You Never Can Tell", "artiste": "Chuck Berry", "style": "Films/Séries", "initiale": "C", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Pulp Fiction"}, {"id": 398, "titre": "Purple Rain", "artiste": "Prince", "style": "Films/Séries", "initiale": "P", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Purple Rain"}, {"id": 399, "titre": "Somebody To Love", "artiste": "Queen", "style": "Films/Séries", "initiale": "Q", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Bohemian Rhapsody"}, {"id": 400, "titre": "Bohemian Rhapsody", "artiste": "Queen", "style": "Films/Séries", "initiale": "Q", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Bohemian Rhapsody"}, {"id": 401, "titre": "Love Of My Life", "artiste": "Queen", "style": "Films/Séries", "initiale": "Q", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Bohemian Rhapsody"}, {"id": 402, "titre": "We Will Rock You", "artiste": "Queen", "style": "Films/Séries", "initiale": "Q", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Bohemian Rhapsody"}, {"id": 403, "titre": "I Want To Break Free", "artiste": "Queen", "style": "Films/Séries", "initiale": "Q", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Bohemian Rhapsody"}, {"id": 404, "titre": "Under Pressure", "artiste": "Queen", "style": "Films/Séries", "initiale": "Q", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Bohemian Rhapsody"}, {"id": 405, "titre": "Who Wants To Live Forever", "artiste": "Queen", "style": "Films/Séries", "initiale": "Q", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Bohemian Rhapsody"}, {"id": 406, "titre": "We Are The Champions", "artiste": "Queen", "style": "Films/Séries", "initiale": "Q", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Bohemian Rhapsody"}, {"id": 407, "titre": "Don't Stop Me Now", "artiste": "Queen", "style": "Films/Séries", "initiale": "Q", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Bohemian Rhapsody"}, {"id": 408, "titre": "The Show Must Go On", "artiste": "Queen", "style": "Films/Séries", "initiale": "Q", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Bohemian Rhapsody"}, {"id": 409, "titre": "Seasons Of Love", "artiste": "RENT", "style": "Films/Séries", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": "RENT"}, {"id": 410, "titre": "The Power Of Love", "artiste": "Huey Lewis and the News", "style": "Films/Séries", "initiale": "H", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Retour vers le futur"}, {"id": 411, "titre": "Lift Me Up", "artiste": "Rihanna", "style": "Films/Séries", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Black Panther"}, {"id": 412, "titre": "Eye Of The Tiger", "artiste": "Survivor", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Rocky III"}, {"id": 413, "titre": "Les Lacs du Connemara", "artiste": "Michel Sardou", "style": "Films/Séries", "initiale": "M", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Le Sens de la fête"}, {"id": 414, "titre": "Chanson sur ma drôle de vie", "artiste": "Véronique Sanson", "style": "Films/Séries", "initiale": "V", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Tout ce qui brille"}, {"id": 415, "titre": "Wind Of Change", "artiste": "Scorpions", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 416, "titre": "Kiss From a Rose", "artiste": "Seal", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Batman Forever"}, {"id": 417, "titre": "I'm a Believer", "artiste": "Smash Mouth", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Shrek"}, {"id": 418, "titre": "Don't You (Forget About Me)", "artiste": "Simple Minds", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "The Breakfast Club"}, {"id": 419, "titre": "Mrs. Robinson", "artiste": "Simon & Garfunkel", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Le Lauréat"}, {"id": 420, "titre": "Fly Me To The Moon", "artiste": "Frank Sinatra", "style": "Films/Séries", "initiale": "F", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Wall Street"}, {"id": 421, "titre": "To Find You", "artiste": "Sing Street", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Sing Street"}, {"id": 422, "titre": "I Will Follow Him", "artiste": "Sister Act", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Sister Act"}, {"id": 423, "titre": "Oh Happy Day", "artiste": "Sister Act", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Sister Act"}, {"id": 424, "titre": "Writing's On The Wall", "artiste": "Sam Smith", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Spectre"}, {"id": 425, "titre": "Foule Sentimentale", "artiste": "Alain Souchon", "style": "Films/Séries", "initiale": "A", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 426, "titre": "Mystery Of Love", "artiste": "Sufjan Stevens", "style": "Films/Séries", "initiale": "S", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Call Me By Your Name"}, {"id": 427, "titre": "Holding Out For a Hero", "artiste": "Bonnie Tyler", "style": "Films/Séries", "initiale": "B", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Footloose / Shrek 2"}, {"id": 428, "titre": "Can't Stop The Feeling!", "artiste": "Justin Timberlake", "style": "Films/Séries", "initiale": "J", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Trolls"}, {"id": 429, "titre": "T'as le look coco", "artiste": "Laroche Valmont", "style": "Films/Séries", "initiale": "L", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 430, "titre": "Wake Me Up Before You Go-Go", "artiste": "Wham", "style": "Films/Séries", "initiale": "W", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Stars 80"}, {"id": 431, "titre": "Feel", "artiste": "Robbie Williams", "style": "Films/Séries", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Better Man"}, {"id": 432, "titre": "Angels", "artiste": "Robbie Williams", "style": "Films/Séries", "initiale": "R", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Better Man"}, {"id": 433, "titre": "Happy", "artiste": "Pharrell Williams", "style": "Films/Séries", "initiale": "P", "langue": "FR/EN", "epoque": "Intemporel", "sub": "Moi moche et méchant 2"}];
+const COLS=[{"id": "par-artiste", "label": "🎬 Musiques de Film (par Artiste)", "color": "#4e7ee0", "ids": [231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433]}, {"id": "par-film", "label": "🎞️ Musiques de Film (par Film)", "color": "#e76f51", "ids": [28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230]}, {"id": "disney", "label": "🏰 Disney", "color": "#ffe066", "ids": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]}];
+const byId={};SONGS.forEach(s=>byId[s.id]=s);
+function subLabel(s){
+  if(!s.sub) return '';
+  return ' <span style="color:var(--dim);font-size:0.6rem;margin:0 3px">\u00b7</span><span style="font-size:0.68rem;color:var(--mid)">'+s.sub+'</span>';
+}
+
+let selSong=null,selTok=null,myList=[];
+let curColId=null;
+const ERA_COL={'Années 50':'#ffd166','Années 60':'#f4a261','Années 70':'#e76f51','Années 80':'#e07de0','Années 90':'#4ecb71','Années 2000':'#52c0cb','Années 2010':'#5289e0','Années 2020':'#cb52a0','Intemporel':'#52483e'};
+
+// ── Build collection grid
+const colTabsEl=document.getElementById('colTabs');
+
+// Extraire emoji du label — gère drapeaux, émojis simples et composés
+function splitLabel(label){
+  const m=label.match(/^((?:\p{Emoji_Presentation}|\p{Extended_Pictographic}|[\u{1F1E0}-\u{1F1FF}]){1,2})\s*(.*)/u);
+  return m ? {emoji:m[1], text:m[2]} : {emoji:'🎵', text:label};
+}
+
+COLS.forEach(col=>{
+  const b=document.createElement('button');
+  b.className='col-tab';
+  b.dataset.id=col.id;
+  b.style.cssText=`border-color:${col.color}35`;
+  const {emoji,text}=splitLabel(col.label);
+  b.innerHTML=`<span class="col-tab-emoji">${emoji}</span><span class="col-tab-label">${text}</span>`;
+  b.onclick=()=>selectCol(col,b);
+  colTabsEl.appendChild(b);
+});
+
+// Vrais groupes à ne pas considérer comme duos
+const VRAIS_GROUPES_SET = new Set([
+  'Christine & the queen','Earth, Wind & Fire','Simon & Garfunkel',
+  'Bigflo & Oli','Florence + The Machine','Katrina & the Waves',
+  'Polo & Pan','Peter & Sloane','Stone & Charden','David & Jonathan',
+  'Roméo & Juliette','Émile & Images','Jett (Joan) & The Blackhearts',
+  'Mamas (The) & Papas (The)','Likke Li & The Magician','Marcel & son orchestre',
+  'Thérapie Taxi','Brigitte','Madame Monsieur','Lilicub',
+  'Palmashow','Kazero','Il était une fois','Trois cafés gourmands',
+]);
+
+function isDuo(artiste){
+  if(VRAIS_GROUPES_SET.has(artiste)) return false;
+  return [' & ',' + ',', '].some(x=>artiste.includes(x));
+}
+
+function selectCol(col,btn){
+  curColId=col.id;
+  document.querySelectorAll('.col-tab').forEach(b=>{
+    b.classList.remove('on');b.style.background='var(--s1)';b.style.color='var(--mid)';
+  });
+  btn.classList.add('on');btn.style.background=col.color;btn.style.color='#07070f';
+  const list=col.ids.map(id=>byId[id]).filter(Boolean);
+  document.getElementById('lTitle').textContent=col.label;
+  document.getElementById('lCnt').textContent=list.length+' morceaux';
+  document.getElementById('noRes').style.display='none';
+  showView('v-songs');
+  col.id==='best-of' ? renderBestOf(list) : (col.id==='francais-duo'||col.id==='intl-duo') ? renderAccordionFlat(list) : (col.id==='italien'||col.id==='latino'||col.id==='disco'||col.id==='disney'||col.id==='comedies'||col.id==='films') ? renderAccordion(list, true) : renderAccordion(list);
+}
+
+// ══════════════════════════════════════
+// ACCORDÉON 2 NIVEAUX : Lettre → Artiste → Titres
+// ══════════════════════════════════════
+function renderAccordion(list, autoOpen=false){
+  const sorted=[...list].sort((a,b)=>a.artiste.localeCompare(b.artiste,'fr')||a.titre.localeCompare(b.titre,'fr'));
+
+  // Grouper : lettre → artiste → titres
+  const byLetter={};
+  sorted.forEach(s=>{
+    const letter=s.initiale||s.artiste.replace(/^(Les?|La|L'|The|Un|Une)\s+/i,'').charAt(0).toUpperCase()||'#';
+    if(!byLetter[letter])byLetter[letter]={};
+    if(!byLetter[letter][s.artiste])byLetter[letter][s.artiste]=[];
+    byLetter[letter][s.artiste].push(s);
+  });
+
+  const letters=Object.keys(byLetter).sort((a,b)=>a.localeCompare(b,'fr'));
+  const el=document.getElementById('slist');
+  el.className='accordion';
+
+  el.innerHTML=letters.map(letter=>{
+    const artistMap=byLetter[letter];
+    const artistes=Object.keys(artistMap);
+    const totalTitres=artistes.reduce((acc,a)=>acc+artistMap[a].length,0);
+
+    const artistesHTML=artistes.map(artiste=>{
+      const titres=artistMap[artiste];
+      const titresHTML=titres.map(s=>{
+        const dc=ERA_COL[s.epoque]||'#52483e';
+        return `<div class="srow" onclick="openSheet(${s.id})">
+          <div class="srow-inner">
+            <div class="sdot" style="background:${dc}"></div>
+            <div class="smain">
+              <div class="stitle">${s.titre}</div>
+              <div class="smeta">
+                ${s.sub?'<span style="color:var(--gold);font-size:0.72rem;font-weight:600">'+s.sub+'</span>':''}
+                <span class="sgenre">${s.style}</span>
+                <span class="slang">${s.langue}</span>
+              </div>
+            </div>
+            <button class="sadd" onclick="event.stopPropagation();openSheet(${s.id})">
+              <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>`;
+      }).join('');
+
+      return `<div class="lvl2">
+        <div class="lvl2-hdr${autoOpen?' open':''}" onclick="toggleLvl2(this)">
+          <span class="lvl2-name">${artiste}</span>
+          <span class="lvl2-right">
+            <span class="lvl2-count">${titres.length} titre${titres.length>1?'s':''}</span>
+            <span class="lvl2-arrow">▾</span>
+          </span>
+        </div>
+        <div class="lvl2-body${autoOpen?' open':''}">${titresHTML}</div>
+      </div>`;
+    }).join('');
+
+    const VRAIS_GROUPES = new Set([
+      'Christine & the queen','Earth, Wind & Fire','Simon & Garfunkel',
+      'Bigflo & Oli','Florence + The Machine','Katrina & the Waves',
+      'Polo & Pan','Peter & Sloane','Stone & Charden','David & Jonathan',
+      'Roméo & Juliette','Émile & Images','Jett (Joan) & The Blackhearts',
+      'Mamas (The) & Papas (The)','Likke Li & The Magician','Marcel & son orchestre',
+    ]);
+    const preview=artistes.slice(0,3).map(a=>{
+      if(VRAIS_GROUPES.has(a)) return a.split('(')[0].trim();
+      const sepMatch=a.match(/\s[&+,]\s(.+)$/);
+      return sepMatch ? sepMatch[1].split('(')[0].trim() : a.split('(')[0].trim();
+    }).join(', ')+(artistes.length>3?' …':'');
+
+    return `<div class="lvl1">
+      <div class="lvl1-hdr${autoOpen?' open':''}" onclick="toggleLvl1(this)">
+        <span class="lvl1-letter">${letter}</span>
+        <span class="lvl1-info">
+          ${autoOpen?'':'<span class="lvl1-preview">'+preview+'</span>'}
+          <span class="lvl1-artcount">${artistes.length} artiste${artistes.length>1?'s':''} · ${totalTitres} titre${totalTitres>1?'s':''}</span>
+        </span>
+        <span class="lvl1-arrow">▼</span>
+      </div>
+      <div class="lvl1-body${autoOpen?' open':''}">${artistesHTML}</div>
+    </div>`;
+  }).join('');
+}
+
+function toggleLvl1(hdr){
+  const body=hdr.nextElementSibling;
+  const isOpen=body.classList.contains('open');
+  // Fermer toutes les lettres
+  document.querySelectorAll('.lvl1-body.open').forEach(b=>{
+    b.classList.remove('open');
+    b.previousElementSibling.classList.remove('open');
+  });
+  // Fermer aussi tous les artistes ouverts
+  document.querySelectorAll('.lvl2-body.open').forEach(b=>{
+    b.classList.remove('open');
+    b.previousElementSibling.classList.remove('open');
+  });
+  if(!isOpen){
+    body.classList.add('open');
+    hdr.classList.add('open');
+    // Scroll pour que le header de lettre soit juste sous le sticky header
+    setTimeout(()=>{
+      const hdrHeight=document.querySelector('.hdr').offsetHeight;
+      const top=hdr.getBoundingClientRect().top+window.scrollY-hdrHeight-6;
+      window.scrollTo({top,behavior:'smooth'});
+    },60);
+  }
+}
+
+function toggleLvl2(hdr){
+  const body=hdr.nextElementSibling;
+  const isOpen=body.classList.contains('open');
+  // Fermer tous les artistes dans cette lettre
+  const parentBody=hdr.closest('.lvl1-body');
+  parentBody.querySelectorAll('.lvl2-body.open').forEach(b=>{
+    b.classList.remove('open');
+    b.previousElementSibling.classList.remove('open');
+  });
+  if(!isOpen){
+    body.classList.add('open');
+    hdr.classList.add('open');
+    // Scroll pour que l'artiste soit juste sous le sticky header
+    setTimeout(()=>{
+      const hdrHeight=document.querySelector('.hdr').offsetHeight;
+      const top=hdr.getBoundingClientRect().top+window.scrollY-hdrHeight-6;
+      window.scrollTo({top,behavior:'smooth'});
+    },60);
+  }
+}
+
+// ── ACCORDÉON 1 NIVEAU pour duos : Lettre → Titres directement
+function renderAccordionFlat(list){
+  const sorted=[...list].sort((a,b)=>a.artiste.localeCompare(b.artiste,'fr')||a.titre.localeCompare(b.titre,'fr'));
+  const byLetter={};
+  sorted.forEach(s=>{
+    const letter=s.initiale||s.artiste.replace(/^(Les?|La|L'|The|Un|Une)\s+/i,'').charAt(0).toUpperCase()||'#';
+    if(!byLetter[letter])byLetter[letter]=[];
+    byLetter[letter].push(s);
+  });
+  const letters=Object.keys(byLetter).sort((a,b)=>a.localeCompare(b,'fr'));
+  const el=document.getElementById('slist');
+  el.className='accordion';
+  el.innerHTML=letters.map(letter=>{
+    const songs=byLetter[letter];
+    const artistes=[...new Set(songs.map(s=>s.artiste))];
+    const preview=artistes.slice(0,2).map(a=>a.split('(')[0].trim()).join(', ')+(artistes.length>2?' …':'');
+    const rowsHTML=songs.map(s=>{
+      const dc=ERA_COL[s.epoque]||'#52483e';
+      return `<div class="srow" style="padding-left:20px" onclick="openSheet(${s.id})">
+        <div class="srow-inner">
+          <div class="sdot" style="background:${dc}"></div>
+          <div class="smain">
+            <div class="stitle">${s.titre}</div>
+            <div class="smeta">
+              <span style="font-size:0.72rem;color:var(--gold);overflow:hidden;text-overflow:ellipsis;flex-shrink:1">${s.artiste}</span>${subLabel(s)}
+            </div>
+          </div>
+          <button class="sadd" onclick="event.stopPropagation();openSheet(${s.id})">
+            <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+      </div>`;
+    }).join('');
+    return `<div class="lvl1">
+      <div class="lvl1-hdr" onclick="toggleLvl1(this)">
+        <span class="lvl1-letter">${letter}</span>
+        <span class="lvl1-info">
+          <span class="lvl1-preview">${preview}</span>
+          <span class="lvl1-artcount">${songs.length} titre${songs.length>1?'s':''}</span>
+        </span>
+        <span class="lvl1-arrow">▼</span>
+      </div>
+      <div class="lvl1-body">${rowsHTML}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── FLAT LIST pour les duos
+function renderFlat(list){
+  const el=document.getElementById('slist');
+  el.className='flat-list';
+  const sorted=[...list].sort((a,b)=>a.artiste.localeCompare(b.artiste,'fr')||a.titre.localeCompare(b.titre,'fr'));
+  el.innerHTML=sorted.map(s=>{
+    const dc=ERA_COL[s.epoque]||'#52483e';
+    return `<div class="srow" style="padding-left:14px" onclick="openSheet(${s.id})">
+      <div class="srow-inner">
+        <div class="sdot" style="background:${dc}"></div>
+        <div class="smain">
+          <div class="stitle">${s.titre}</div>
+          <div class="smeta">
+            <span style="font-size:0.72rem;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:1">${s.artiste}</span>$${subLabel(s)}
+            <span style="color:var(--dim);font-size:0.6rem;margin:0 3px">·</span>
+            <span class="sgenre">${s.style}</span>
+          </div>
+        </div>
+        <button class="sadd" onclick="event.stopPropagation();openSheet(${s.id})">
+          <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── BEST OF
+function renderBestOf(list){
+  const el=document.getElementById('slist');
+  el.className='bestof-list';
+  el.innerHTML=list.map((s,i)=>`
+    <div class="bo-row" onclick="openSheet(${s.id})">
+      <div class="bo-inner">
+        <span class="bo-rank">${i+1}</span>
+        <div class="smain">
+          <div class="stitle">${s.titre}</div>
+          <div class="smeta">
+            <span class="sart" style="font-size:0.73rem;color:var(--gold)">${s.artiste}</span>$${subLabel(s)}
+            <span style="color:var(--dim);font-size:0.6rem;margin:0 3px">·</span>
+            <span class="sgenre">${s.style}</span>
+            <span class="slang">${s.langue}</span>
+          </div>
+        </div>
+        <button class="sadd" onclick="event.stopPropagation();openSheet(${s.id})">
+          <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+    </div>`).join('');
+}
+
+// ── Navigation simplifiée
+function toggleMyList(){
+  const vmy=document.getElementById('v-my');
+  const vsongs=document.getElementById('v-songs');
+  if(vmy.classList.contains('show')){
+    showView('v-songs');
+  } else {
+    renderMyList();showView('v-my');
+  }
+}
+
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('show'));document.getElementById(id).classList.add('show');}
+
+// ── Recherche — liste plate
+function onSearch(){
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  if(!q){clearSearch();return;}
+  // Masquer hero et grille de collections
+  document.getElementById('hero').style.display='none';
+  document.getElementById('colTabs').style.display='none';
+  document.getElementById('colToggle').style.display='none';
+  const res=SONGS.filter(s=>s.titre.toLowerCase().includes(q)||s.artiste.toLowerCase().includes(q));
+  document.getElementById('pill').textContent=res.length;
+  document.getElementById('lTitle').textContent='🔍 Résultats';
+  document.getElementById('lCnt').textContent=res.length+' morceau'+(res.length>1?'x':'');
+  showView('v-songs');
+  document.getElementById('noRes').style.display=res.length?'none':'';
+  const el=document.getElementById('slist');
+  el.className='flat-list';
+  const sorted=[...res].sort((a,b)=>a.artiste.localeCompare(b.artiste,'fr'));
+  el.innerHTML=sorted.map(s=>{
+    const dc=ERA_COL[s.epoque]||'#52483e';
+    const t=s.titre.replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark style="background:rgba(201,168,76,0.18);color:var(--gl);border-radius:3px;padding:0 2px">$1</mark>');
+    return `<div class="srow" style="padding-left:14px" onclick="openSheet(${s.id})">
+      <div class="srow-inner">
+        <div class="sdot" style="background:${dc}"></div>
+        <div class="smain">
+          <div class="stitle">${t}</div>
+          <div class="smeta">
+            <span style="font-size:0.72rem;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:1">${s.artiste}</span>$${subLabel(s)}
+            <span style="color:var(--dim);font-size:0.6rem;margin:0 3px">·</span>
+            <span class="sgenre">${s.style}</span>
+            <span class="slang">${s.langue}</span>
+          </div>
+        </div>
+        <button class="sadd" onclick="event.stopPropagation();openSheet(${s.id})">
+          <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function clearSearch(){
+  document.getElementById('search').value='';
+  document.getElementById('pill').textContent=SONGS.length;
+  document.getElementById('hero').style.display='';
+  document.getElementById('colTabs').style.display='';
+  document.getElementById('colToggle').style.display='';
+  // Remettre l'état du toggle
+  if(!colGridVisible){
+    document.getElementById('colTabs').style.maxHeight='0';
+    document.getElementById('colTabs').style.opacity='0';
+    document.getElementById('colTabs').style.pointerEvents='none';
+  }
+  const firstBtn=colTabsEl.querySelector('.col-tab');
+  selectCol(COLS[0],firstBtn);
+}
+
+// ── Sheet
+function openSheet(id){
+  selSong=byId[id];selTok=null;
+  document.getElementById('shTitle').textContent=selSong.titre;
+  document.getElementById('shArtist').textContent=selSong.artiste;
+  document.getElementById('shTags').innerHTML=`<span class="sh-tag">${selSong.style}</span><span class="sh-tag">${selSong.langue}</span><span class="sh-tag">${selSong.epoque}</span>`;
+  document.querySelectorAll('.tok').forEach(b=>b.classList.remove('on'));
+  document.getElementById('shPrenom').value='';
+  document.getElementById('shPrenom').style.borderColor='';
+  document.getElementById('overlay').classList.add('open');
+  setTimeout(()=>document.getElementById('shPrenom').focus(),250);
+}
+function closeSheet(){document.getElementById('overlay').classList.remove('open');}
+function pickTok(n){selTok=n;document.querySelectorAll('.tok').forEach((b,i)=>b.classList.toggle('on',i+1===n));}
+
+const SHEET_URL='https://script.google.com/macros/s/AKfycbxB7MYTlnXKbwziQIQ0R1mR_nf2y9pDlAxJSt7L4zCvZrXxE7K3BKO_L2cnoP1JrXgqAw/exec';
+
+function doReserve(){
+  const prenom=document.getElementById('shPrenom').value.trim();
+  if(!prenom){document.getElementById('shPrenom').style.borderColor='var(--red)';document.getElementById('shPrenom').focus();showToast('👤 Entrez votre prénom !');return;}
+  if(!selTok){showToast('🎟️ Choisissez un jeton !');return;}
+  document.getElementById('shPrenom').style.borderColor='';
+  myList.push({song:selSong,token:selTok,prenom});
+  closeSheet();renderMyList();
+  showToast('🎤 '+prenom+' · Jeton '+selTok+' · '+selSong.titre);
+  // Envoi vers Google Sheets
+  fetch(SHEET_URL,{
+    method:'POST',
+    mode:'no-cors',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      prenom:prenom,
+      token:selTok,
+      titre:selSong.titre,
+      artiste:selSong.artiste,
+      style:selSong.style
+    })
+  }).catch(function(){});
+}
+
+function renderMyList(){
+  const el=document.getElementById('mylistEl');
+  const b=document.getElementById('myBadge');
+  b.textContent=myList.length||'';
+  b.style.display=myList.length?'flex':'none';
+  if(!myList.length){el.innerHTML='<div class="my-empty"><div class="ico">🎟️</div><p style="color:var(--dim)">Votre liste est vide.<br>Explorez les collections et réservez vos morceaux !</p></div>';return;}
+  el.innerHTML=myList.map((e,i)=>`
+    <div class="mi">
+      <div class="mi-tok">${e.token}</div>
+      <div class="mi-info">
+        <div class="mi-name">👤 ${e.prenom}</div>
+        <div class="mi-t">${e.song.titre}</div>
+        <div class="mi-a">${e.song.artiste}</div>
+      </div>
+      <button class="mi-del" onclick="delMy(${i})">×</button>
+    </div>`).join('');
+}
+function delMy(i){myList.splice(i,1);renderMyList();}
+
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+let colGridVisible=true;
+function toggleColGrid(){
+  const colTabs=document.getElementById('colTabs');
+  const label=document.getElementById('colToggleLabel');
+  const arrow=document.getElementById('colToggleArrow');
+  colGridVisible=!colGridVisible;
+  if(colGridVisible){
+    colTabs.style.maxHeight='';
+    colTabs.style.paddingTop='';
+    colTabs.style.paddingBottom='';
+    colTabs.style.opacity='';
+    colTabs.style.pointerEvents='';
+    label.textContent='Masquer';
+    arrow.style.transform='rotate(0deg)';
+  } else {
+    colTabs.style.maxHeight='0';
+    colTabs.style.paddingTop='0';
+    colTabs.style.paddingBottom='0';
+    colTabs.style.opacity='0';
+    colTabs.style.pointerEvents='none';
+    label.textContent='Collections';
+    arrow.style.transform='rotate(180deg)';
+  }
+}
+
+// Init — ouvrir la première collection
+selectCol(COLS[0], colTabsEl.querySelector('.col-tab'));
+
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeSheet();});
+
+// ── Masquer/afficher la grille de collections au scroll
+
+</script>
+</body>
+</html>
